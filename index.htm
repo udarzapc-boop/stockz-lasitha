@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stock, Loading & Unloading Management System</title>
+    <title>Stock, Loading & Unloading Management System — V2.7 Live</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons CDN -->
@@ -35,7 +35,119 @@
             100% { transform: scale(0.95); opacity: 1; }
         }
         .pulse-alert { animation: pulse-ring 2s infinite ease-in-out; }
-    </style>
+        /* Local preview refinements — original layout and colors retained */
+        .local-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; }
+        .local-control { padding:.43rem .62rem; border:1px solid #cbd5e1; border-radius:.5rem; background:#fff; font-size:.75rem; font-weight:600; color:#334155; }
+        .local-control:focus-visible { outline:2px solid #2563eb; outline-offset:2px; }
+        .local-mode-banner { border:1px solid #bfdbfe; background:#eff6ff; color:#1e40af; }
+        .local-mode-banner.practice { border-color:#fcd34d; background:#fffbeb; color:#92400e; }
+        .local-mode-banner.error { border-color:#fecaca; background:#fef2f2; color:#991b1b; }
+        #stockTableBody input:disabled { opacity:.65; cursor:not-allowed; }
+        @media print {
+          header, footer, #loginScreen, #localModeBanner, .tab-btn, .local-toolbar, button, #toastContainer, #searchInput, #newItemModal, #resetModal { display:none !important; }
+          body, main { background:white !important; color:black !important; margin:0 !important; padding:0 !important; }
+          .overflow-x-auto { overflow:visible !important; }
+          table { font-size:10px !important; }
+          td, th { padding:5px !important; }
+          tr { break-inside:avoid; }
+          .tab-view.hidden { display:none !important; }
+          #stockTableBody input { border:0; padding:0; background:transparent; opacity:1; }
+        }
+    
+/* V2.5: original navigation, layout and colors retained */
+:root{--v25-bg:#fff;--v25-fg:#1e293b;--v25-muted:#64748b;--v25-line:#dbe4ee;--v25-soft:#f8fafc}
+.v25-panel{background:var(--v25-bg);color:var(--v25-fg);border:1px solid var(--v25-line);border-radius:.8rem;padding:1rem;margin-top:1rem;box-shadow:0 1px 3px #0f172a0d}
+.v25-h{font-weight:700;font-size:1rem;color:var(--v25-fg)}.v25-muted{font-size:.75rem;color:var(--v25-muted)}
+.v25-btn,.v25-input{background:var(--v25-bg);color:var(--v25-fg);border:1px solid var(--v25-line);border-radius:.5rem;padding:.5rem .65rem;font-size:.78rem;min-height:36px;min-width:0}
+.v25-btn{font-weight:600;cursor:pointer}.v25-btn:hover{border-color:#60a5fa}.v25-btn:disabled{opacity:.5;cursor:not-allowed}
+.v25-primary{background:#2563eb;color:#fff;border-color:#2563eb}
+.v25-link{color:#2563eb;font-weight:700;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.v25-btn:focus-visible,.v25-link:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+.v25-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:.65rem}
+.v25-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.v25-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.75rem 0}
+.v25-stat{border:1px solid var(--v25-line);border-radius:.6rem;background:var(--v25-soft);padding:.65rem;overflow-wrap:anywhere}
+.v25-stat strong{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums;margin-top:.15rem}
+.v25-bar-row{display:grid;grid-template-columns:minmax(70px,120px) minmax(65px,1fr) 83px;align-items:center;gap:.5rem;font-size:.75rem;margin:.65rem 0}
+.v25-bar-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.v25-track{height:13px;border-radius:5px;display:flex;overflow:hidden;background:var(--v25-soft)}
+.v25-track span{display:block;height:100%}
+.v25-row{display:grid;grid-template-columns:minmax(0,1fr) 95px 40px;gap:.5rem;margin:.55rem 0;align-items:center}
+.v25-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:#0f172a99;padding:1rem}
+.v25-modal[hidden],#v25PrintArea[hidden]{display:none!important}
+.v25-dialog{width:min(700px,100%);max-height:88vh;overflow:auto;margin:0}
+.v25-table{width:100%;border-collapse:collapse;font-size:.78rem}.v25-table td,.v25-table th{padding:.55rem;border-bottom:1px solid var(--v25-line);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.v25-table th{color:var(--v25-muted);font-weight:700}.v25-scroll{overflow-x:auto}
+#v25PrintArea{display:none}
+html.v25-dark{color-scheme:dark;--v25-bg:#172235;--v25-fg:#e2e8f0;--v25-muted:#a5b4c7;--v25-line:#334155;--v25-soft:#223047}
+html.v25-dark body{background:#0b1220;color:#e2e8f0}
+html.v25-dark .bg-white,html.v25-dark .bg-slate-50,html.v25-dark .bg-slate-100,html.v25-dark [class~="bg-slate-50/50"]{background:#172235!important}
+html.v25-dark .bg-slate-200{background:#26364d!important}
+html.v25-dark .text-slate-800,html.v25-dark .text-slate-700,html.v25-dark .text-slate-600{color:#e2e8f0!important}
+html.v25-dark .text-slate-500,html.v25-dark .text-slate-400{color:#a5b4c7!important}
+html.v25-dark .border-slate-100,html.v25-dark .border-slate-200,html.v25-dark .border-slate-300,html.v25-dark [class~="border-slate-200/80"]{border-color:#334155!important}
+html.v25-dark .divide-slate-100>:not([hidden])~:not([hidden]){border-color:#334155!important}
+html.v25-dark input,html.v25-dark select{background:#101a2b!important;color:#e2e8f0!important;border-color:#475569!important}
+html.v25-dark .local-control{background:#1e293b;color:#e2e8f0;border-color:#475569}
+html.v25-dark .local-mode-banner{background:#172e4b;color:#bfdbfe;border-color:#315c93}
+html.v25-dark .local-mode-banner.practice{background:#3b2c14;color:#fde68a;border-color:#926a26}
+html.v25-dark .local-mode-banner.error{background:#451a24;color:#fecdd3;border-color:#9f4051}
+html.v25-dark .v25-link{color:#93c5fd}
+html.v25-dark [class~="hover:bg-slate-50"]:hover,html.v25-dark [class~="hover:bg-slate-50/80"]:hover{background:#26364d!important}
+html.v25-dark [class~="bg-rose-50/40"]{background:#45232c!important}
+html.v25-dark [class~="bg-amber-50/40"]{background:#3c3020!important}
+html.v25-dark .bg-amber-50{background:#3c3020!important;color:#fde68a}
+html.v25-dark .bg-amber-50 .text-amber-800,html.v25-dark .bg-amber-50 .text-amber-900,html.v25-dark .text-amber-600{color:#fbbf24!important}
+html.v25-dark .bg-emerald-50,html.v25-dark .bg-indigo-50,html.v25-dark .bg-blue-50{background:#243349!important}
+html.v25-dark .text-emerald-600,html.v25-dark .text-emerald-700{color:#6ee7b7!important}
+html.v25-dark .text-indigo-600{color:#c7d2fe!important}
+@media(max-width:640px){.v25-grid{grid-template-columns:1fr}.v25-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.v25-panel{padding:.8rem}.v25-row{grid-template-columns:minmax(0,1fr) 70px 36px;gap:.35rem}.v25-bar-row{grid-template-columns:minmax(55px,85px) minmax(55px,1fr) 70px;gap:.3rem}.v25-btn,.local-control{min-height:42px}.tab-btn{min-height:42px;font-size:11px!important;padding:.65rem .5rem!important}header{position:relative!important}.tab-view table{min-width:640px}.v25-toolbar .v25-input{max-width:100%}}
+@media print{body.v25-report-print>:not(#v25PrintArea){display:none!important}body.v25-report-print #v25PrintArea{display:block!important;background:white!important;color:#111!important;padding:12px}#v25PrintArea h1{font-size:22px;font-weight:bold}#v25PrintArea p{margin:7px 0}#v25PrintArea table{width:100%;border-collapse:collapse}#v25PrintArea th,#v25PrintArea td{border:1px solid #aab2bf;padding:7px;text-align:left;color:#111!important}}
+
+
+/* V2.6 - charts above stock table, improved batch workspace */
+.v26-charts{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1rem;margin:0 0 1rem}
+.v26-charts .v25-panel{margin-top:0;min-width:0}
+.v26-bar-scroll{overflow:auto;max-width:100%;margin-top:.5rem}
+.v26-bar-svg{display:block;min-width:100%;width:auto;height:260px}
+.v26-chart-legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.75rem;color:var(--v25-muted);margin-top:.5rem}
+.v26-dot{display:inline-block;width:.65rem;height:.65rem;border-radius:3px;margin-right:.3rem}
+.v26-pie-area{display:flex;align-items:center;gap:1rem;justify-content:center;min-height:235px;flex-wrap:wrap;margin-top:.5rem}
+.v26-pie{height:170px;width:170px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 1px var(--v25-line)}
+.v26-pie-legend{display:grid;gap:.85rem;font-size:.8rem;min-width:110px;flex:1}
+.v26-pie-item{display:flex;align-items:center;gap:.5rem;justify-content:space-between}
+.v26-pie-item strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.v26-batch{margin:0 0 1rem;padding:0;overflow:hidden}
+.v26-batch-head{background:linear-gradient(120deg,#1e40af,#172554);color:white;padding:1rem}
+.v26-batch-head.unloading{background:linear-gradient(120deg,#4338ca,#312e81)}
+.v26-batch-head p{color:#dbeafe;font-size:.76rem;margin-top:.3rem}
+.v26-batch-body{padding:1rem}
+.v26-ref-label{display:grid;gap:.3rem;font-size:.76rem;color:var(--v25-muted);font-weight:600;flex:1;min-width:155px}
+.v26-batch-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(65px,.58fr) minmax(72px,.65fr) minmax(72px,.65fr) 36px;align-items:center;gap:.5rem}
+.v26-batch-grid.head{font-size:.68rem;font-weight:700;color:var(--v25-muted);text-transform:uppercase;padding:.65rem 0;border-bottom:1px solid var(--v25-line)}
+.v26-line{padding:.65rem 0;border-bottom:1px solid var(--v25-line)}
+.v26-line .v25-input{width:100%;padding:.45rem;min-height:40px}
+.v26-line .v26-number{font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums}
+.v26-line .v26-mobilelabel{display:none}
+.v26-line.invalid .v25-input{border-color:#f43f5e}
+.v26-line.invalid .v26-number{color:#f43f5e}
+.v26-qty-box{display:flex;flex-direction:column;gap:.2rem}
+.v26-qty-box button{font-size:.68rem;text-decoration:underline;color:#2563eb;text-align:left}
+html.v25-dark .v26-qty-box button{color:#93c5fd}
+.v26-error{font-size:.75rem;color:#b91c1c;margin-top:.4rem;min-height:1.2em}
+html.v25-dark .v26-error{color:#fda4af}
+.v26-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1rem 0 .5rem}
+.v26-summary .v25-stat{padding:.75rem}
+.v26-batch-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.75rem}
+.v26-batch-actions .v25-primary{margin-left:auto}
+.v26-single{padding:.7rem 1rem;border:1px solid var(--v25-line);border-radius:.75rem;background:var(--v25-bg);color:var(--v25-fg)}
+.v26-single summary{cursor:pointer;font-weight:700;font-size:.85rem}
+.v26-single[open] summary{margin-bottom:.75rem}
+.v26-batch-note{display:block;font-size:.72rem;color:var(--v25-muted);margin-top:.5rem;line-height:1.4}
+@media(max-width:800px){.v26-charts{grid-template-columns:1fr}.v26-pie-area{min-height:190px}.v26-pie-legend{max-width:240px}}
+@media(max-width:500px){.v26-batch-grid.head{display:none}.v26-batch-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 35px;gap:.4rem}.v26-line .v26-product{grid-column:1/-1}.v26-line .v26-mobilelabel{display:block;color:var(--v25-muted);font-size:.7rem}.v26-line .v26-qty-box{grid-column:1/2}.v26-line .v26-before{grid-column:2/3}.v26-line .v26-after{grid-column:1/2;grid-row:3}.v26-line .v26-remove{grid-column:3/4;grid-row:2/4}.v26-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.v26-batch-actions .v25-primary{width:100%;margin-left:0}.v26-batch-head,.v26-batch-body{padding:.8rem}.v26-pie{width:145px;height:145px}.v26-pie-area{gap:.6rem}}
+
+</style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between">
 
@@ -206,6 +318,19 @@
             </button>
         </div>
 
+        <!-- Local V2 connection controls -->
+        <section id="localModeBanner" class="local-mode-banner rounded-xl p-3 mb-4 flex flex-wrap items-center justify-between gap-3" aria-live="polite">
+            <div class="flex items-start gap-2">
+                <i class="fa-solid fa-shield-halved mt-1"></i>
+                <div><div id="localModeStatus" class="font-bold text-sm">Waiting for login</div>
+                    <div id="localModeDetail" class="text-xs mt-0.5">Connect to the existing cloud database to manage stock.</div></div>
+            </div>
+            <div class="local-toolbar">
+                <button class="local-control" type="button" onclick="initInventoryState(true)" title="Refresh from the existing cloud API"><i class="fa-solid fa-arrows-rotate mr-1"></i> Refresh</button>
+                
+                <button class="local-control" type="button" onclick="downloadBackup()"><i class="fa-solid fa-download mr-1"></i> Backup JSON</button>
+            </div>
+        </section>
         <!-- VIEW 1: DASHBOARD TAB -->
         <div id="view-dashboard" class="tab-view block space-y-4">
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
@@ -226,6 +351,14 @@
                     </div>
                 </div>
 
+                <div class="px-4 py-3 border-b border-slate-100 local-toolbar">
+                    <label for="stockStatusFilter" class="text-xs font-semibold text-slate-600">Status</label>
+                    <select id="stockStatusFilter" class="local-control" onchange="renderDashboardTable()"><option value="all">All items</option><option value="normal">Normal</option><option value="low">Low stock</option><option value="out">Out of stock</option></select>
+                    <label for="stockSort" class="text-xs font-semibold text-slate-600">Sort</label>
+                    <select id="stockSort" class="local-control" onchange="renderDashboardTable()"><option value="original">Original order</option><option value="name">Item A–Z</option><option value="available">Lowest stock</option><option value="value">Highest stock value</option></select>
+                    <span id="stockResultCount" class="text-xs text-slate-500 mr-auto"></span>
+                    <button class="local-control" onclick="window.print()"><i class="fa-solid fa-print mr-1"></i> Print / PDF</button>
+                </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
@@ -244,7 +377,7 @@
                         </tbody>
                         <tfoot>
                             <tr class="bg-slate-900 text-white font-bold text-sm sm:text-base">
-                                <td colspan="6" class="p-4 text-right">GRAND TOTAL VALUE (මුළු වටිනාකම):</td>
+                                <td colspan="6" class="p-4 text-right"><span id="stockTotalLabel">GRAND TOTAL VALUE (මුළු වටිනාකම):</span></td>
                                 <td id="dashboardGrandTotal" class="p-4 text-right text-emerald-400">Rs. 0.00</td>
                                 <td></td>
                             </tr>
@@ -396,6 +529,13 @@
                     </button>
                 </div>
 
+                <div class="px-4 py-3 border-b border-slate-100 local-toolbar">
+                    <input id="historySearch" class="local-control flex-1 min-w-[150px]" placeholder="Search item, reference or date…" oninput="renderHistoryLogs()" aria-label="Search history">
+                    <select id="historyTypeFilter" class="local-control" onchange="renderHistoryLogs()" aria-label="Transaction type"><option value="all">All transactions</option></select>
+                    <span id="historyResultCount" class="text-xs text-slate-500"></span>
+                    <button class="local-control" onclick="exportHistoryCSV()"><i class="fa-solid fa-file-csv mr-1"></i> History CSV</button>
+                    <button class="local-control" onclick="window.print()"><i class="fa-solid fa-print mr-1"></i> Print / PDF</button>
+                </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
@@ -523,78 +663,177 @@
                 document.getElementById('loginScreen').classList.add('hidden');
                 err.classList.add('hidden');
                 showToast("Login successful!", "success");
+                initInventoryState();
             } else {
                 err.classList.remove('hidden');
             }
         }
 
         function handleLogout() {
+            if(savingData){showToast("Wait until the cloud save finishes before logging out.","info");return;}
+            if(unverifiedSave&&!confirm("The last save is unverified. Log out anyway?"))return;
+            unverifiedSave=false;
+            loadGeneration++;
+            loggedIn = false;
+            localMode = "disconnected";
+            inventory = []; historyLogs = []; liveSnapshot = null;
+            loadingData = false;
+            renderAllViews();
             document.getElementById('loginUsername').value = '';
             document.getElementById('loginPassword').value = '';
             document.getElementById('loginScreen').classList.remove('hidden');
             showToast("Logged out successfully.", "info");
         }
 
-        function initInventoryState() {
-            showToast("Connecting to cloud database...", "info");
+        let localMode = "disconnected";
+        let liveSnapshot = null;
+        let loadingData = false;
+        let savingData = false;
+        let unverifiedSave = false;
+        let loadGeneration = 0;
+        let loggedIn = false;
+        const deepCopy = value => JSON.parse(JSON.stringify(value));
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+        }
+        function updateLocalBanner(title, detail, variant = "") {
+            const panel = document.getElementById("localModeBanner");
+            panel.classList.toggle("practice", variant === "practice");
+            panel.classList.toggle("error", variant === "error");
+            document.getElementById("localModeStatus").textContent = title;
+            document.getElementById("localModeDetail").textContent = detail;
             
-            fetch(API_URL + "?action=getData")
-                .then(response => response.json())
-                .then(data => {
-                    if (data && data.inventory && data.inventory.length > 0) {
-                        inventory = data.inventory;
-                        historyLogs = data.historyLogs || [];
-                    } else {
-                        inventory = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
-                        historyLogs = [];
-                        saveState();
-                    }
-                    renderAllViews();
-                    showToast("Data loaded successfully!", "success");
-                })
-                .catch(err => {
-                    console.error("Error loading data from sheet:", err);
-                    loadFromLocalStorageFallback();
-                });
         }
-
-        function saveState() {
-            const payload = {
-                inventory: inventory,
-                historyLogs: historyLogs
-            };
-
-            fetch(API_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(payload)
-            }).then(() => {
-                console.log("Data synced with Google Sheet!");
-            }).catch(err => {
-                console.error("Failed to sync with cloud:", err);
-            });
-
-            try {
-                localStorage.setItem('app_stock_inventory_v5', JSON.stringify(inventory));
-                localStorage.setItem('app_stock_logs_v5', JSON.stringify(historyLogs));
-            } catch(e) {}
+        async function readCloudState(){
+            const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+            try{
+                const response=await fetch(API_URL+"?action=getData",{method:"GET",cache:"no-store",signal:controller.signal});
+                if(!response.ok)throw Error("HTTP "+response.status);
+                const data=await response.json();
+                if(!data||!Array.isArray(data.inventory)||!Array.isArray(data.historyLogs))throw Error("Unexpected cloud response; inventory and history must both be present.");
+                if(data.inventory.some(i=>!i||typeof i!=="object"||typeof i.name!=="string"))throw Error("Invalid inventory records.");
+                return deepCopy({inventory:data.inventory,historyLogs:data.historyLogs});
+            }finally{clearTimeout(timer);}
         }
-
-        function loadFromLocalStorageFallback() {
-            const storedData = localStorage.getItem('app_stock_inventory_v5');
-            const storedLogs = localStorage.getItem('app_stock_logs_v5');
-            if (storedData) {
-                inventory = JSON.parse(storedData);
-                historyLogs = storedLogs ? JSON.parse(storedLogs) : [];
-            } else {
-                inventory = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
-                historyLogs = [];
+        function canonicalState(state){
+            function stable(value){
+                if(Array.isArray(value))return value.map(stable);
+                if(value&&typeof value==="object")return Object.fromEntries(Object.keys(value).sort().map(k=>[k,stable(value[k])]));
+                return value;
             }
+            return JSON.stringify(stable(state));
+        }
+        function currentState(){return deepCopy({inventory,historyLogs});}
+        function useCloudState(state){inventory=deepCopy(state.inventory);historyLogs=deepCopy(state.historyLogs);liveSnapshot=deepCopy(state);}
+        function canLiveEdit(){return loggedIn&&localMode==="live"&&!!liveSnapshot&&!loadingData&&!savingData&&!unverifiedSave;}
+        function liveControls(){
+            const enabled=canLiveEdit();
+            document.querySelectorAll("#stockTableBody input,#stockTableBody button[onclick^='deleteItem'],button[onclick='openNewItemModal()'],button[onclick='openResetModal()'],button[onclick='clearHistoryLog()'],form[onsubmit^='submitAddStock'] button[type=submit],#newItemModal button[type=submit]").forEach(el=>el.disabled=!enabled);
+            if(typeof v25Ready!=="undefined"&&v25Ready&&V("v26Rows-loading"))for(const mode of v26Modes)v26Update(mode);
+        }
+        async function initInventoryState(manual=false){
+            if(loadingData||savingData){showToast("Please wait until the cloud request finishes.","info");return;}
+            if(unverifiedSave&&manual&&!confirm("The last save could not be verified. Refresh to retrieve the actual cloud records? Export a backup first if needed."))return;
+            loggedIn=true;loadingData=true;localMode="disconnected";
+            const generation=++loadGeneration;
+            updateLocalBanner("Connecting to cloud…","Reading existing inventory and transaction history. No records are initialized or reset.");
             renderAllViews();
-            showToast("Loaded from offline backup.", "info");
+            try{
+                const state=await readCloudState();if(generation!==loadGeneration)return;
+                useCloudState(state);localMode="live";unverifiedSave=false;
+                updateLocalBanner("Live database · Connected","Last refreshed: "+new Date().toLocaleString()+" · "+inventory.length+" items. Changes save to the existing cloud database.");
+                showToast("Cloud data loaded. Stock operations enabled.","success");
+            }catch(e){
+                if(generation!==loadGeneration)return;
+                localMode="disconnected";
+                updateLocalBanner("Cloud connection unavailable","Editing is blocked until a successful refresh. Existing cloud data was not changed.","error");
+                showToast("Unable to load the cloud. Click Refresh to retry.","error");
+            }finally{if(generation===loadGeneration){loadingData=false;renderAllViews();liveControls();}}
+        }
+        function canEdit(event){
+            if(event)event.preventDefault();
+            if(canLiveEdit())return true;
+            showToast(savingData?"Saving to cloud — please wait.":unverifiedSave?"Last save is unverified. Refresh before making another change.":"Cloud not connected. Refresh and try again.","info");
+            return false;
+        }
+        // Original Apps Script JSON body and endpoint are preserved. Verify by a fresh GET because no-cors POST is opaque.
+        async function writeCloudState(payload){
+            const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+            try{
+                const response=await fetch(API_URL,{method:"POST",mode:"no-cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=UTF-8"},body:JSON.stringify(payload),signal:controller.signal});
+                if(response.type!=="opaque"&&response.type!=="opaqueredirect"&&!response.ok)throw Error("Save HTTP "+response.status);
+            }finally{clearTimeout(timer);}
+        }
+        async function saveState(){
+            if(!canLiveEdit())return false;
+            const payload=currentState(),base=deepCopy(liveSnapshot),expected=canonicalState(payload);
+            savingData=true;
+            updateLocalBanner("Saving changes…","Checking the cloud for conflicting changes before saving.","practice");
+            liveControls();
+            let attemptedWrite=false;
+            try{
+                const latest=await readCloudState();
+                if(canonicalState(latest)!==canonicalState(base)){
+                    useCloudState(latest);
+                    updateLocalBanner("Cloud changed · Please retry","Another update was detected. Your attempted change was NOT sent. The latest cloud data is loaded.","error");
+                    showToast("Another user updated the cloud. Nothing was overwritten; review and retry.","error");
+                    return false;
+                }
+                attemptedWrite=true;
+                let postError=null;
+                try{await writeCloudState(payload);}catch(e){postError=e;}
+                // Never re-POST an uncertain request: it might already have succeeded.
+                let verified=null;
+                for(let attempt=0;attempt<3;attempt++){
+                    if(attempt)await new Promise(resolve=>setTimeout(resolve,800*attempt));
+                    try{const state=await readCloudState();if(canonicalState(state)===expected){verified=state;break;}}catch{}
+                }
+                if(!verified)throw postError||Error("Cloud verification did not match the submitted records");
+                // Retain object identities so unrelated draft selections stay intact.
+                liveSnapshot=deepCopy(verified);unverifiedSave=false;
+                updateLocalBanner("Live database · Saved","Cloud save verified at "+new Date().toLocaleString()+".");
+                showToast("Changes saved and verified in the cloud.","success");
+                return true;
+            }catch(e){
+                if(attemptedWrite){
+                    unverifiedSave=true;localMode="disconnected";
+                    updateLocalBanner("Save not verified · Refresh required","The request may have been accepted. Do not repeat the operation. Export a backup if needed, then Refresh to check the actual cloud state.","error");
+                    showToast("Save could not be verified. Refresh before another update.","error");
+                }else{
+                    useCloudState(base);localMode="disconnected";
+                    updateLocalBanner("Cloud check failed · Not saved","No write was sent. Refresh to reconnect before retrying.","error");
+                    showToast("Cloud check failed. No changes were sent.","error");
+                }
+                return false;
+            }finally{savingData=false;renderAllViews();liveControls();}
+        }
+
+
+        function downloadBlob(filename, contents, type) {
+            const url = URL.createObjectURL(new Blob([contents], {type}));
+            const a = document.createElement("a"); a.href = url; a.download = filename;
+            document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        function downloadBackup() {
+            if (loadingData || (!liveSnapshot && localMode !== "live")) { showToast("Load cloud data first.", "info"); return; }
+            downloadBlob("stockz_" + localMode + "_backup_" + new Date().toISOString().slice(0,10) + ".json", JSON.stringify({inventory,historyLogs},null,2), "application/json");
+            showToast("Inventory and history backup exported.", "success");
+        }
+        function csvCell(value) {
+            let str = String(value ?? "");
+            // Neutralize spreadsheet formulas in text, without changing the underlying data.
+            if (/^[=+@-]/.test(str) && !/^[+-]?\d+(\.\d+)?$/.test(str)) str = "'" + str;
+            return '"' + str.replace(/"/g,'""') + '"';
+        }
+        function exportHistoryCSV() {
+            const rows = [["Date & Time","Type","Item","Qty","Reference / Details"], ...getFilteredHistory().map(log=>[log.date,log.type,log.item,log.qty,log.details])];
+            downloadBlob("stock_history_" + new Date().toISOString().slice(0,10) + ".csv", "\uFEFF"+rows.map(row=>row.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
+            showToast("Filtered history exported.", "success");
+        }
+        function getFilteredHistory() {
+            const q = document.getElementById("historySearch").value.toLowerCase().trim();
+            const type = document.getElementById("historyTypeFilter").value;
+            return historyLogs.filter(log => (type === "all" || log.type === type) && (!q || [log.date,log.type,log.item,log.qty,log.details].join(" ").toLowerCase().includes(q)));
         }
 
         function renderAllViews() {
@@ -613,7 +852,17 @@
             let grandTotal = 0;
             const searchQuery = document.getElementById('searchInput') ? document.getElementById('searchInput').value.toLowerCase() : '';
 
-            inventory.forEach((item, index) => {
+            const filter = document.getElementById("stockStatusFilter").value;
+            const sort = document.getElementById("stockSort").value;
+            const availableQty = item => Math.max(0, item.stockIn - item.loadedOut);
+            const statusFor = item => availableQty(item) === 0 ? "out" : availableQty(item) <= (item.minThreshold ?? 10) ? "low" : "normal";
+            const indexed = inventory.map((item,index)=>({item,index}));
+            if (sort === "name") indexed.sort((a,b)=>String(a.item.name).localeCompare(String(b.item.name)));
+            if (sort === "available") indexed.sort((a,b)=>availableQty(a.item)-availableQty(b.item));
+            if (sort === "value") indexed.sort((a,b)=>availableQty(b.item)*(b.item.rate||0)-availableQty(a.item)*(a.item.rate||0));
+            let shown = 0;
+            indexed.forEach(({item, index}) => {
+                if (filter !== "all" && statusFor(item) !== filter) return;
                 if (searchQuery && !item.name.toLowerCase().includes(searchQuery)) {
                     return;
                 }
@@ -624,6 +873,7 @@
                 const totalValue = available * rate;
                 grandTotal += totalValue;
 
+                shown++;
                 let statusBadge = '';
                 let rowBgClass = "hover:bg-slate-50/80 transition-colors";
 
@@ -640,27 +890,27 @@
                 tr.innerHTML = `
                     <td class="p-3 sm:p-4 font-bold text-slate-800">
                         <div class="flex items-center gap-2">
-                            <span>${item.name}</span>
+                            <button type="button" class="v25-link" onclick="v25Product(${index})" title="View product details">${escapeHTML(item.name)}</button>
                             ${statusBadge}
                         </div>
                     </td>
                     <td class="p-3 sm:p-4 text-center">
                         <div class="relative inline-block w-24">
                             <span class="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400 text-xs">Rs.</span>
-                            <input type="number" min="0" step="any" value="${item.rate !== undefined && item.rate !== null && item.rate !== 0 ? item.rate : ''}" 
+                            <input type="number" min="0" step="any" value="${item.rate !== undefined && item.rate !== null && item.rate !== 0 ? escapeHTML(item.rate) : ''}" 
                                    placeholder="0" 
                                    onchange="handleRateChange(${index}, this.value)"
                                    class="w-full pl-7 pr-1 py-1 text-center font-semibold bg-white border border-slate-300 rounded focus:ring-2 focus:ring-brand-500 focus:outline-none text-xs sm:text-sm">
                         </div>
                     </td>
                     <td class="p-3 sm:p-4 text-center">
-                        <input type="number" min="0" value="${minThreshold}" 
+                        <input type="number" min="0" value="${escapeHTML(minThreshold)}" 
                                onchange="handleThresholdChange(${index}, this.value)"
                                title="Set minimum stock alert threshold"
                                class="w-16 py-1 px-1.5 text-center font-semibold text-slate-700 bg-white border border-slate-300 rounded focus:ring-2 focus:ring-amber-500 focus:outline-none text-xs sm:text-sm">
                     </td>
-                    <td class="p-3 sm:p-4 text-center text-slate-600 font-semibold">${item.stockIn}</td>
-                    <td class="p-3 sm:p-4 text-center text-amber-600 font-semibold">${item.loadedOut}</td>
+                    <td class="p-3 sm:p-4 text-center text-slate-600 font-semibold">${escapeHTML(item.stockIn)}</td>
+                    <td class="p-3 sm:p-4 text-center text-amber-600 font-semibold">${escapeHTML(item.loadedOut)}</td>
                     <td class="p-3 sm:p-4 text-center font-bold text-slate-800">
                         <span class="${available > minThreshold ? 'text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md' : (available === 0 ? 'text-rose-700 bg-rose-100 px-2.5 py-1 rounded-md' : 'text-amber-800 bg-amber-100 px-2.5 py-1 rounded-md')}">
                             ${available}
@@ -678,6 +928,10 @@
                 tbody.appendChild(tr);
             });
 
+            document.getElementById("stockResultCount").textContent = shown + " / " + inventory.length + " items";
+            document.getElementById("stockTotalLabel").textContent = shown === inventory.length ? "GRAND TOTAL VALUE (මුළු වටිනාකම):" : "FILTERED TOTAL VALUE:";
+            if (!shown) tbody.innerHTML = '<tr><td colspan="8" class="p-5 text-center text-slate-500">No matching stock items.</td></tr>';
+            tbody.querySelectorAll("input,button[onclick^='deleteItem']").forEach(el => el.disabled = !canLiveEdit());
             document.getElementById('dashboardGrandTotal').innerText = `Rs. ${grandTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         }
 
@@ -718,7 +972,7 @@
                     card.innerHTML = `
                         <div class="flex items-center gap-2">
                             <i class="fa-solid ${avail === 0 ? 'fa-circle-xmark text-rose-600' : 'fa-triangle-exclamation text-amber-600'}"></i>
-                            <span class="font-bold text-slate-800">${item.name}</span>
+                            <span class="font-bold text-slate-800">${escapeHTML(item.name)}</span>
                         </div>
                         <div class="text-right">
                             <span class="font-extrabold ${avail === 0 ? 'text-rose-600' : 'text-amber-700'}">${avail} units</span>
@@ -744,6 +998,8 @@
         }
 
         function handleThresholdChange(index, value) {
+            if (!canEdit()) return;
+            if (!Number.isInteger(Number(value)) || Number(value)<0) { renderDashboardTable(); return; }
             const threshold = parseInt(value) || 0;
             inventory[index].minThreshold = threshold;
             saveState();
@@ -752,6 +1008,7 @@
         }
 
         function openNewItemModal() {
+            if (!canEdit()) return;
             document.getElementById('newItemModal').classList.remove('hidden');
             document.getElementById('newItemNameInput').focus();
         }
@@ -765,7 +1022,7 @@
         }
 
         function submitNewItem(e) {
-            e.preventDefault();
+            if (!canEdit(e)) return;
             const name = document.getElementById('newItemNameInput').value.trim();
             const rate = parseFloat(document.getElementById('newItemRateInput').value) || 0;
             const threshold = parseInt(document.getElementById('newItemThresholdInput').value) || 10;
@@ -808,6 +1065,8 @@
         }
 
         function handleRateChange(index, value) {
+            if (!canEdit()) return;
+            if (!Number.isFinite(Number(value)) || Number(value)<0) { renderDashboardTable(); return; }
             const rate = parseFloat(value) || 0;
             inventory[index].rate = rate;
             saveState();
@@ -816,6 +1075,7 @@
         }
 
         function deleteItem(index) {
+            if (!canEdit()) return;
             const itemName = inventory[index].name;
             if (confirm(`Are you sure you want to delete "${itemName}"?`)) {
                 inventory.splice(index, 1);
@@ -893,7 +1153,7 @@
         }
 
         function submitAddStock(e) {
-            e.preventDefault();
+            if (!canEdit(e)) return;
             const select = document.getElementById('addStockItemSelect');
             const qtyInput = document.getElementById('addStockQtyInput');
             const noteInput = document.getElementById('addStockNote');
@@ -977,7 +1237,7 @@
         }
 
         function submitLoadingOut(e) {
-            e.preventDefault();
+            if (!canEdit(e)) return;
             if (!validateLoadQty()) return;
 
             const select = document.getElementById('loadStockItemSelect');
@@ -1067,7 +1327,7 @@
         }
 
         function submitUnloading(e) {
-            e.preventDefault();
+            if (!canEdit(e)) return;
             if (!validateUnloadQty()) return;
 
             const select = document.getElementById('unloadStockItemSelect');
@@ -1108,12 +1368,18 @@
             if (!tbody) return;
             tbody.innerHTML = '';
 
-            if (historyLogs.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400">No transaction history recorded yet.</td></tr>`;
+            const typeSelect = document.getElementById("historyTypeFilter");
+            const oldType = typeSelect.value;
+            typeSelect.replaceChildren(new Option("All transactions","all"), ...[...new Set(historyLogs.map(log=>String(log.type ?? "")))].filter(Boolean).map(type=>new Option(type,type)));
+            if ([...typeSelect.options].some(o=>o.value===oldType)) typeSelect.value=oldType;
+            const filtered = getFilteredHistory();
+            document.getElementById("historyResultCount").textContent = filtered.length + " / " + historyLogs.length + " records";
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400">No matching transaction history.</td></tr>`;
                 return;
             }
 
-            historyLogs.forEach(log => {
+            filtered.forEach(log => {
                 let badgeClass = 'bg-blue-100 text-blue-700';
                 if (log.type === 'Add Stock') badgeClass = 'bg-emerald-100 text-emerald-700';
                 if (log.type === 'Loading Out') badgeClass = 'bg-amber-100 text-amber-800';
@@ -1123,18 +1389,19 @@
                 const tr = document.createElement('tr');
                 tr.className = "hover:bg-slate-50";
                 tr.innerHTML = `
-                    <td class="p-3 text-slate-600 text-xs">${log.date}</td>
-                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[11px] font-bold ${badgeClass}">${log.type}</span></td>
-                    <td class="p-3 font-bold text-slate-800">${log.item}</td>
-                    <td class="p-3 text-center font-semibold text-slate-700">${log.qty}</td>
-                    <td class="p-3 text-slate-600 text-xs">${log.details || '-'}</td>
+                    <td class="p-3 text-slate-600 text-xs">${escapeHTML(log.date)}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[11px] font-bold ${badgeClass}">${escapeHTML(log.type)}</span></td>
+                    <td class="p-3 font-bold text-slate-800">${escapeHTML(log.item)}</td>
+                    <td class="p-3 text-center font-semibold text-slate-700">${escapeHTML(log.qty)}</td>
+                    <td class="p-3 text-slate-600 text-xs">${escapeHTML(log.details || '-')}</td>
                 `;
                 tbody.appendChild(tr);
             });
         }
 
         function clearHistoryLog() {
-            if (confirm('Are you sure you want to clear all history logs?')) {
+            if (!canEdit()) return;
+            if (confirm('Permanently clear all transaction history from the LIVE database? Export a backup first.')) {
                 historyLogs = [];
                 saveState();
                 renderHistoryLogs();
@@ -1162,6 +1429,7 @@
         }
 
         function openResetModal() {
+            if (!canEdit()) return;
             document.getElementById('resetModal').classList.remove('hidden');
         }
 
@@ -1170,6 +1438,8 @@
         }
 
         function confirmResetData() {
+            if (!canEdit()) return;
+            if (prompt('Type RESET to reset all LIVE database stock and history to default items. This is permanent:') !== 'RESET') return;
             inventory = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
             historyLogs = [];
             saveState();
@@ -1179,27 +1449,15 @@
         }
 
         function exportToCSV() {
-            let csvContent = "data:text/csv;charset=utf-8,";
-            csvContent += "Item Name,Unit Rate (Rs.),Min Threshold,Total In,Loaded Out,Available Stock,Total Stock Value (Rs.),Status\r\n";
-
+            const rows = [["Item Name","Unit Rate (Rs.)","Min Threshold","Total In","Loaded Out","Available Stock","Total Stock Value (Rs.)","Status"]];
             inventory.forEach(item => {
-                const avail = Math.max(0, item.stockIn - item.loadedOut);
+                const avail = Math.max(0,item.stockIn-item.loadedOut);
                 const rate = item.rate || 0;
-                const thresh = item.minThreshold !== undefined ? item.minThreshold : 10;
-                const val = avail * rate;
-                const status = avail === 0 ? "Out of Stock" : (avail <= thresh ? "Low Stock" : "Normal");
-                const row = `"${item.name}",${rate},${thresh},${item.stockIn},${item.loadedOut},${avail},${val},"${status}"`;
-                csvContent += row + "\r\n";
+                const thresh = item.minThreshold ?? 10;
+                rows.push([item.name,rate,thresh,item.stockIn,item.loadedOut,avail,avail*rate,avail===0?"Out of Stock":avail<=thresh?"Low Stock":"Normal"]);
             });
-
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `stock_inventory_${new Date().toISOString().slice(0, 10)}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast('CSV file exported successfully!', 'success');
+            downloadBlob("stock_inventory_"+new Date().toISOString().slice(0,10)+".csv","\uFEFF"+rows.map(row=>row.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+            showToast("CSV file exported successfully!", "success");
         }
 
         function showToast(message, type = 'success') {
@@ -1219,7 +1477,7 @@
             }
 
             toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl flex items-center gap-2 text-xs sm:text-sm font-semibold transition-all transform translate-y-2 opacity-0 ${bg}`;
-            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHTML(message)}</span>`;
             container.appendChild(toast);
 
             setTimeout(() => {
@@ -1232,9 +1490,386 @@
             }, 3500);
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            initInventoryState();
+
+        // V2.5 enhancements. Existing API remains GET-only; batches mutate only the practice copy.
+        let v25LastBatch=null, v25Focus=null, v25Ready=false;
+        const V=id=>document.getElementById(id);
+        const n25=n=>Number.isFinite(Number(n))?Number(n):0;
+        const a25=i=>Math.max(0,n25(i.stockIn)-n25(i.loadedOut));
+        const f25=n=>n25(n).toLocaleString();
+        const m25=n=>"Rs. "+n25(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+        const h25=escapeHTML;
+        const status25=i=>a25(i)===0?"Out of stock":a25(i)<=n25(i.minThreshold??10)?"Low stock":"Normal";
+        const stat25=(label,value)=>'<div class="v25-stat"><span class="v25-muted">'+h25(label)+'</span><strong>'+h25(value)+'</strong></div>';
+        function table25(headers,rows){
+            return '<div class="v25-scroll"><table class="v25-table"><thead><tr>'+headers.map(h=>'<th>'+h25(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+h25(v??"")+'</td>').join("")+'</tr>').join("")+(rows.length?"":'<tr><td colspan="'+headers.length+'">No matching records</td></tr>')+'</tbody></table></div>';
+        }
+        function v25Init(){
+            if(v25Ready)return;
+            // Append controls to existing header instead of replacing the original design.
+            const bar=document.querySelector("header button[onclick='handleLogout()']").parentElement;
+            bar.insertAdjacentHTML("beforeend",'<button id="v25Theme" class="px-3 py-2 bg-slate-700 text-white text-xs font-semibold rounded-lg" onclick="v25ToggleTheme()" title="Switch dark/light theme">☾ Dark</button><button id="v25Full" class="px-3 py-2 bg-slate-700 text-white text-xs font-semibold rounded-lg" onclick="v25Fullscreen()">⛶ Fullscreen</button><button class="px-3 py-2 bg-slate-700 text-white text-xs font-semibold rounded-lg" onclick="v25Shortcuts()" title="Keyboard shortcuts"><i class="fa-solid fa-keyboard"></i> Keys</button>');
+            V("view-dashboard").insertAdjacentHTML("beforeend",'<section class="v25-grid"><div class="v25-panel"><div class="flex justify-between items-center gap-2"><h3 class="v25-h">Stock availability</h3><span class="v25-muted">Top 12 by stock quantity</span></div><p class="v25-muted mt-2"><span style="color:#10b981">●</span> Available &nbsp; <span style="color:#6366f1">●</span> Loaded</p><div id="v25StockChart"></div></div><div class="v25-panel"><h3 class="v25-h">Stock health</h3><p class="v25-muted">Based on existing minimum thresholds</p><div id="v25Health" class="v25-track mt-3"></div><div id="v25HealthStats" class="v25-stats"></div><h3 class="v25-h mt-4">Stock movements</h3><p class="v25-muted">All recorded transactions</p><div id="v25Movement"></div><button class="v25-btn mt-3" onclick="v25StockReport()">Print stock report</button></div></section>');
+            V("historyResultCount").insertAdjacentHTML("beforebegin",'<label class="v25-muted">From <input id="v25Start" type="date" class="v25-input" onchange="renderHistoryLogs()"></label><label class="v25-muted">To <input id="v25End" type="date" class="v25-input" onchange="renderHistoryLogs()"></label><button class="v25-btn" onclick="v25ResetDates()">Clear dates</button>');
+            V("view-history").insertAdjacentHTML("beforeend",'<section class="v25-panel"><h3 class="v25-h">Advanced reports</h3><p class="v25-muted">Uses the active transaction search, type and date filters</p><div id="v25ReportStats" class="v25-stats"></div><p id="v25DateNotice" class="v25-muted" role="status"></p><div class="v25-toolbar"><button class="v25-btn" onclick="v25MovementReport(false)">Print movement report</button><button class="v25-btn" onclick="v25MovementReport(true)">Print loading report</button><button class="v25-btn" onclick="v25ReportCSV()">Summary CSV</button><button class="v25-btn" onclick="v25StockReport()">Stock report</button></div></section>');
+            document.body.insertAdjacentHTML("beforeend",'<div id="v25Modal" class="v25-modal" role="dialog" aria-modal="true" aria-labelledby="v25ModalTitle" hidden onclick="if(event.target===this)v25CloseModal()"><div class="v25-panel v25-dialog"><div class="flex items-center justify-between gap-2 mb-4"><h2 id="v25ModalTitle" class="v25-h"></h2><button id="v25ModalClose" class="v25-btn" aria-label="Close" onclick="v25CloseModal()">✕</button></div><div id="v25ModalBody"></div></div></div><section id="v25PrintArea" hidden></section>');
+            for(const mode of ["loading","unloading"]){
+                const label=mode==="loading"?"loading":"unloading";
+                V("view-"+mode).insertAdjacentHTML("beforeend",'<section class="v25-panel"><h3 class="v25-h">Multi-item '+label+'</h3><p class="v25-muted">Apply multiple products at once in Live mode, or print a draft sheet without changing records.</p><div id="v25Rows-'+mode+'" class="mt-3"></div><div class="v25-toolbar"><button class="v25-btn" onclick="v25AddRow(\''+mode+'\')">+ Add item</button><input id="v25Ref-'+mode+'" class="v25-input flex-1" placeholder="Vehicle / reference (optional)"></div><p id="v25BatchInfo-'+mode+'" class="v25-muted mt-2" aria-live="polite"></p><div class="v25-toolbar"><button class="v25-btn" onclick="v25PrintBatch(\''+mode+'\',false)">Print draft sheet</button><button class="v25-btn v25-primary" id="v25Apply-'+mode+'" onclick="v25Commit(\''+mode+'\')">Apply batch</button><button class="v25-btn" id="v25Last-'+mode+'" onclick="v25PrintBatch(\''+mode+'\',true)">Print last batch</button></div></section>');
+            }
+            v25Ready=true;
+            try{v25SetTheme(localStorage.getItem("stockz-v25-theme")==="dark");}catch{v25SetTheme(false);}
+        }
+        // Legacy date strings are interpreted by the browser's locale when both day and month are <=12.
+        function v25DateKey(log){
+            const stamped=log.timestamp?new Date(log.timestamp):null;
+            if(stamped&&!Number.isNaN(stamped.getTime()))return stamped.getFullYear()+"-"+String(stamped.getMonth()+1).padStart(2,"0")+"-"+String(stamped.getDate()).padStart(2,"0");
+            const raw=String(log.date||"").trim();
+            const iso=raw.match(/^(\d{4})-(\d{2})-(\d{2})(?:$|[T\s])/);
+            if(iso)return iso[1]+"-"+iso[2]+"-"+iso[3];
+            const num=raw.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})(?:$|[,\s])/);
+            if(num){
+                const first=Number(num[1]),second=Number(num[2]),year=Number(num[3]);
+                const dayFirst=new Intl.DateTimeFormat(undefined).formatToParts(new Date(2025,10,23)).find(p=>p.type==="day"||p.type==="month")?.type==="day";
+                const useDay=first>12||(second<=12&&dayFirst);const m=useDay?second:first,d=useDay?first:second;
+                const date=new Date(year,m-1,d);if(date.getFullYear()!==year||date.getMonth()!==m-1||date.getDate()!==d)return "";
+                return year+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+            }
+            const date=new Date(raw);return !raw||Number.isNaN(date.getTime())?"":date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+        }
+        const v25OriginalFilter=getFilteredHistory;
+        getFilteredHistory=function(){
+            const source=v25OriginalFilter();
+            if(!v25Ready)return source;
+            const from=V("v25Start").value,to=V("v25End").value;
+            if(!from&&!to)return source;
+            return source.filter(log=>{const date=v25DateKey(log);return !!date&&(!from||date>=from)&&(!to||date<=to);});
+        };
+        function v25ResetDates(){V("v25Start").value="";V("v25End").value="";renderHistoryLogs();}
+        function v25Totals(logs){
+            let add=0,load=0,returned=0;
+            for(const l of logs){const q=Math.abs(n25(l.qty));if(l.type==="Add Stock")add+=q;if(l.type==="Loading Out")load+=q;if(l.type==="Unloaded Return")returned+=q;}
+            return {records:logs.length,add,load,returned};
+        }
+        function v25UpdateReports(){
+            const logs=getFilteredHistory(),t=v25Totals(logs);
+            V("v25ReportStats").innerHTML=[["Records",t.records],["Added units",t.add],["Loaded units",t.load],["Returned units",t.returned]].map(([k,v])=>stat25(k,f25(v))).join("");
+            const from=V("v25Start").value,to=V("v25End").value;
+            V("v25DateNotice").textContent=from&&to&&from>to?"Start date is later than end date.":from||to?"Ambiguous legacy dates follow the browser locale; "+historyLogs.filter(l=>!v25DateKey(l)).length+" unparseable record(s) excluded by date filters.":"";
+        }
+        function v25Charts(){
+            if(!v25Ready)return;
+            const items=inventory.slice().sort((a,b)=>(a25(b)+n25(b.loadedOut))-(a25(a)+n25(a.loadedOut))).slice(0,12);
+            const max=Math.max(1,...items.map(i=>a25(i)+Math.max(0,n25(i.loadedOut))));
+            V("v25StockChart").innerHTML=items.map(i=>{const a=a25(i),l=Math.max(0,n25(i.loadedOut));return '<div class="v25-bar-row"><span class="v25-bar-label" title="'+h25(i.name)+'">'+h25(i.name)+'</span><div class="v25-track" aria-label="Available '+a+', loaded '+l+'"><span style="width:'+100*a/max+'%;background:#10b981"></span><span style="width:'+100*l/max+'%;background:#6366f1"></span></div><span>'+f25(a)+' / '+f25(l)+'</span></div>';}).join("")||'<p class="v25-muted mt-3">No inventory loaded.</p>';
+            const types=["Normal","Low stock","Out of stock"],colors=["#10b981","#f59e0b","#f43f5e"],counts=types.map(t=>inventory.filter(i=>status25(i)===t).length);
+            V("v25Health").innerHTML=counts.map((n,i)=>'<span title="'+types[i]+': '+n+'" style="width:'+100*n/Math.max(1,inventory.length)+'%;background:'+colors[i]+'"></span>').join("");
+            V("v25HealthStats").innerHTML=types.map((t,i)=>stat25(t,counts[i])).join("");
+            const t=v25Totals(historyLogs),moves=[["Added",t.add,"#10b981"],["Loaded",t.load,"#f59e0b"],["Returned",t.returned,"#6366f1"]],m=Math.max(1,...moves.map(r=>r[1]));
+            V("v25Movement").innerHTML=moves.map(([k,v,c])=>'<div class="v25-bar-row"><span>'+k+'</span><div class="v25-track"><span style="width:'+100*v/m+'%;background:'+c+'"></span></div><span>'+f25(v)+'</span></div>').join("");
+        }
+        function v25OpenModal(title,contents){
+            v25Focus=document.activeElement;V("v25ModalTitle").textContent=title;V("v25ModalBody").innerHTML=contents;V("v25Modal").hidden=false;V("v25ModalClose").focus();
+        }
+        function v25CloseModal(){if(!v25Ready||V("v25Modal").hidden)return;V("v25Modal").hidden=true;V("v25ModalBody").replaceChildren();if(v25Focus?.isConnected)v25Focus.focus();}
+        function v25Product(index){
+            const i=inventory[index];if(!i)return;const logs=historyLogs.filter(l=>l.item===i.name);
+            const stats=[["Available",f25(a25(i))],["Loaded",f25(i.loadedOut)],["Total in",f25(i.stockIn)],["Rate",m25(i.rate)],["Available value",m25(a25(i)*n25(i.rate))],["Min threshold",f25(i.minThreshold??10)]];
+            v25OpenModal(String(i.name),'<p class="v25-muted">'+h25(status25(i))+' · ID: '+h25(i.id||"—")+'</p><div class="v25-stats">'+stats.map(([k,v])=>stat25(k,v)).join("")+'</div><h3 class="v25-h mb-2">Transaction history ('+logs.length+')</h3>'+table25(["Date","Type","Qty","Details"],logs.map(l=>[l.date,l.type,l.qty,l.details]))+'<button class="v25-btn mt-3" onclick="v25ProductReport('+index+')">Print item report</button>');
+        }
+        function v25Print(title,caption,body){
+            const area=V("v25PrintArea");area.innerHTML='<h1>'+h25(title)+'</h1><p>Stock, Loading &amp; Unloading Manager — '+(localMode==="live"?"LIVE DATABASE":"LAST CLOUD SNAPSHOT")+'</p><p>'+h25(caption)+'</p><p>Generated: '+h25(new Date().toLocaleString())+'</p>'+body;
+            area.hidden=false;document.body.classList.add("v25-report-print");window.print();document.body.classList.remove("v25-report-print");area.hidden=true;
+        }
+        function v25ProductReport(index){
+            const i=inventory[index];if(!i)return;const logs=historyLogs.filter(l=>l.item===i.name);
+            v25Print("Product report: "+i.name,status25(i),table25(["Total in","Loaded","Available","Rate","Available value"],[[i.stockIn,i.loadedOut,a25(i),m25(i.rate),m25(a25(i)*n25(i.rate))]])+table25(["Date","Type","Qty","Details"],logs.map(l=>[l.date,l.type,l.qty,l.details])));
+        }
+        function v25StockReport(){
+            const total=inventory.reduce((sum,i)=>sum+a25(i)*n25(i.rate),0);
+            v25Print("Inventory stock report",inventory.length+" items · Total available value: "+m25(total),table25(["Item","Rate","Total in","Loaded","Available","Value","Status"],inventory.map(i=>[i.name,m25(i.rate),i.stockIn,i.loadedOut,a25(i),m25(a25(i)*n25(i.rate)),status25(i)])));
+        }
+        function v25FilterCaption(){return "From: "+(V("v25Start").value||"Any")+" | To: "+(V("v25End").value||"Any")+" | Type: "+V("historyTypeFilter").value+" | Search: "+(V("historySearch").value||"All");}
+        function v25MovementReport(onlyLoading){
+            const logs=getFilteredHistory().filter(l=>!onlyLoading||l.type==="Loading Out"),t=v25Totals(logs);
+            v25Print(onlyLoading?"Loading report":"Stock movement report",v25FilterCaption()+" | "+logs.length+" records",'<p>Added: '+t.add+' | Loaded: '+t.load+' | Returned: '+t.returned+'</p>'+table25(["Date","Type","Item","Quantity","Reference"],logs.map(l=>[l.date,l.type,l.item,l.qty,l.details])));
+        }
+        function v25ReportCSV(){
+            const logs=getFilteredHistory(),t=v25Totals(logs),rows=[["Filters",v25FilterCaption()],["Records",t.records],["Added units",t.add],["Loaded units",t.load],["Returned units",t.returned],[],["Date","Type","Item","Qty","Reference"],...logs.map(l=>[l.date,l.type,l.item,l.qty,l.details])];
+            downloadBlob("stockz_movement_summary_"+new Date().toISOString().slice(0,10)+".csv","\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+        }
+        function v25ResetBatches(){
+            if(!v25Ready)return;
+            for(const mode of ["loading","unloading"]){
+                V("v25Rows-"+mode).replaceChildren();V("v25Ref-"+mode).value="";v25AddRow(mode);
+                V("v25Apply-"+mode).disabled=localMode!=="live";
+                V("v25Last-"+mode).disabled=!v25LastBatch||v25LastBatch.mode!==mode;
+            }
+        }
+        function v25AddRow(mode){
+            const box=V("v25Rows-"+mode);const row=document.createElement("div");row.className="v25-row";
+            const select=document.createElement("select");select.className="v25-input";select.setAttribute("aria-label","Product");select.append(new Option("Select product",""));
+            inventory.forEach((i,index)=>select.append(new Option(i.name+" ("+f25(mode==="loading"?a25(i):i.loadedOut)+")",String(index))));
+            const qty=document.createElement("input");qty.type="number";qty.min="1";qty.step="1";qty.placeholder="Qty";qty.className="v25-input";qty.setAttribute("aria-label","Quantity");
+            const remove=document.createElement("button");remove.type="button";remove.className="v25-btn";remove.textContent="×";remove.setAttribute("aria-label","Remove item");
+            remove.onclick=()=>{row.remove();if(!box.children.length)v25AddRow(mode);v25UpdateBatch(mode);};
+            select.onchange=qty.oninput=()=>v25UpdateBatch(mode);row.append(select,qty,remove);box.appendChild(row);v25UpdateBatch(mode);
+        }
+        // Aggregate duplicates and validate all items before changing any stock count.
+        function v25Plan(mode){
+            const entries=new Map();
+            for(const row of V("v25Rows-"+mode).children){
+                const raw=row.querySelector("select").value,qtyStr=row.querySelector("input").value;
+                if(raw===""&&qtyStr==="")continue;
+                const index=Number(raw),qty=Number(qtyStr);
+                if(raw===""||!inventory[index]||!Number.isSafeInteger(qty)||qty<=0)throw Error("Choose a valid product and a positive whole quantity on each row.");
+                entries.set(index,(entries.get(index)||0)+qty);
+            }
+            if(!entries.size)throw Error("Choose at least one product and quantity.");
+            return [...entries].map(([index,qty])=>{
+                const i=inventory[index],limit=mode==="loading"?a25(i):Math.max(0,n25(i.loadedOut));
+                if(!Number.isSafeInteger(qty)||qty>limit)throw Error(i.name+": requested "+qty+", maximum "+limit+".");
+                return {index,name:i.name,qty,before:limit,after:limit-qty};
+            });
+        }
+        function v25UpdateBatch(mode){
+            const p=V("v25BatchInfo-"+mode);try{const plan=v25Plan(mode);p.textContent=plan.length+" products · "+plan.reduce((s,r)=>s+r.qty,0)+" units";}catch(e){p.textContent=e.message;}
+        }
+        function v25Commit(mode){
+            if(!canEdit())return;
+            try{
+                const plan=v25Plan(mode),now=new Date(),ref=V("v25Ref-"+mode).value.trim()||"Batch "+now.toISOString();
+                for(const row of plan){
+                    const item=inventory[row.index];item.loadedOut=n25(item.loadedOut)+(mode==="loading"?row.qty:-row.qty);
+                    historyLogs.unshift({date:now.toLocaleString(),type:mode==="loading"?"Loading Out":"Unloaded Return",item:item.name,qty:(mode==="loading"?"-":"+")+row.qty,details:ref,timestamp:now.toISOString()});
+                }
+                v25LastBatch={mode,ref,date:now.toLocaleString(),plan:deepCopy(plan)};
+                saveState();renderAllViews();showToast("Practice batch applied: "+plan.length+" products. Live data unchanged.","success");
+            }catch(e){showToast(e.message,"error");}
+        }
+        function v25PrintBatch(mode,last){
+            try{
+                const b=last?v25LastBatch:{mode,ref:V("v25Ref-"+mode).value.trim()||"Draft",date:new Date().toLocaleString(),plan:v25Plan(mode)};
+                if(!b||b.mode!==mode)throw Error("No completed batch for this action.");
+                const total=b.plan.reduce((s,r)=>s+r.qty,0),label=mode==="loading"?"Available":"Loaded";
+                v25Print((mode==="loading"?"Loading":"Unloading")+" sheet — "+(last?"LIVE RECORD":"DRAFT / NOT POSTED"),"Reference: "+b.ref+" | Date: "+b.date+" | "+total+" units",table25(["Item","Qty",label+" before",label+" after"],b.plan.map(r=>[r.name,r.qty,r.before,r.after]))+'<p style="margin-top:28px">Prepared by: __________________ &nbsp; Checked by: __________________</p>');
+            }catch(e){showToast(e.message,"error");}
+        }
+        function v25SetTheme(dark){
+            document.documentElement.classList.toggle("v25-dark",dark);V("v25Theme").textContent=dark?"☀ Light":"☾ Dark";V("v25Theme").setAttribute("aria-pressed",String(dark));
+            try{localStorage.setItem("stockz-v25-theme",dark?"dark":"light");}catch{}
+        }
+        function v25ToggleTheme(){v25SetTheme(!document.documentElement.classList.contains("v25-dark"));}
+        async function v25Fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else throw Error("Unsupported");}catch{showToast("Fullscreen not available in this browser.","info");}}
+        function v25Shortcuts(){v25OpenModal("Keyboard shortcuts",table25(["Shortcut","Action"],[["Alt + 1","Dashboard"],["Alt + 2","Add stock"],["Alt + 3","Loading"],["Alt + 4","Unloading"],["Alt + 5","History"],["Alt + Shift + S","Search stock"],["Alt + Shift + D","Switch theme"],["Alt + Shift + F","Fullscreen"],["Escape","Close popup"]]));}
+        document.addEventListener("keydown",e=>{
+            if(e.key==="Escape"){v25CloseModal();return;}
+            if(!v25Ready||!loggedIn||!V("loginScreen").classList.contains("hidden"))return;
+            if(e.altKey&&!e.ctrlKey&&!e.metaKey){
+                const tab={"1":"dashboard","2":"addStock","3":"loading","4":"unloading","5":"history"}[e.key];
+                if(tab){e.preventDefault();v25CloseModal();switchTab(tab);}
+                else if(e.shiftKey&&e.code==="KeyS"){e.preventDefault();switchTab("dashboard");V("searchInput").focus();}
+                else if(e.shiftKey&&e.code==="KeyD"){e.preventDefault();v25ToggleTheme();}
+                else if(e.shiftKey&&e.code==="KeyF"){e.preventDefault();v25Fullscreen();}
+            }
         });
+        document.addEventListener("fullscreenchange",()=>{if(v25Ready)V("v25Full").textContent=document.fullscreenElement?"⛶ Exit fullscreen":"⛶ Fullscreen";});
+        window.addEventListener("afterprint",()=>{document.body.classList.remove("v25-report-print");if(v25Ready)V("v25PrintArea").hidden=true;});
+        const v25RenderAll=renderAllViews;
+        renderAllViews=function(){v25RenderAll();if(v25Ready){v25Charts();v25ResetBatches();}};
+        const v25HistoryRender=renderHistoryLogs;
+        renderHistoryLogs=function(){v25HistoryRender();if(v25Ready)v25UpdateReports();};
+        const v25Rate=handleRateChange;
+        handleRateChange=function(index,value){v25Rate(index,value);v25Charts();};
+        const v25Load=initInventoryState;
+        initInventoryState=function(manual){if(localMode!=="live"){v25LastBatch=null;}return v25Load(manual).finally(()=>{if(localMode!=="live"){v25LastBatch=null;if(v25Ready)v25ResetBatches();}});};
+        const v25Logout=handleLogout;
+        handleLogout=function(){v25LastBatch=null;v25CloseModal();v25Logout();};
+
+        // V2.6 - data-driven bar and pie charts and resilient batch forms.
+        const v26Modes=["loading","unloading"];
+        const v26Drafts=Object.fromEntries(v26Modes.map(mode=>[mode,{rows:[],reference:"",receipt:null}]));
+        let v26Array=null, v26KeyCounter=0, v26Busy=false;
+        const v26Keys=new WeakMap();
+        function v26Key(item){if(!v26Keys.has(item))v26Keys.set(item,String(++v26KeyCounter));return v26Keys.get(item);}
+        function v26Lookup(mode,key){return inventory.find(i=>v26Key(i)===key);}
+        function v26Limit(mode,item){return mode==="loading"?a25(item):Math.max(0,n25(item.loadedOut));}
+        function v26NewRow(){return {key:"",qty:""};}
+        function v26ClearDraft(mode,clearReceipt=false){
+            const d=v26Drafts[mode]; d.rows=[v26NewRow()];d.reference="";
+            if(clearReceipt)d.receipt=null;
+        }
+        function v26Init(){
+            const chart=V("v25StockChart").closest("section");
+            chart.className="v26-charts";
+            chart.innerHTML='<div class="v25-panel"><div class="flex items-center justify-between gap-2"><h3 class="v25-h">Stock availability</h3><select id="v26ChartLimit" class="v25-input" aria-label="Number of products shown" onchange="v25Charts()"><option value="12">Top 12 products</option><option value="all">All products</option></select></div><div class="v26-chart-legend"><span><i class="v26-dot" style="background:#10b981"></i>Available units</span><span><i class="v26-dot" style="background:#6366f1"></i>Loaded units</span></div><div id="v25StockChart" class="v26-bar-scroll"></div></div><div class="v25-panel"><h3 class="v25-h">Stock health</h3><p class="v25-muted">Distribution by item status</p><div class="v26-pie-area"><div id="v26Pie" class="v26-pie" role="img" aria-label="Stock health pie chart"></div><div id="v26PieLegend" class="v26-pie-legend"></div></div><p id="v26PieTotal" class="v25-muted text-center"></p></div>';
+            const dash=V("view-dashboard");dash.prepend(chart);
+            for(const mode of v26Modes){
+                const view=V("view-"+mode), old=V("v25Rows-"+mode).closest("section");
+                const original=view.firstElementChild;
+                const single=document.createElement("details");single.className="v26-single";
+                single.innerHTML="<summary>Single-item "+mode+" (original form)</summary>";
+                single.appendChild(original);view.appendChild(single);
+                view.classList.remove("max-w-2xl");view.classList.add("max-w-5xl");
+                old.className="v25-panel v26-batch";
+                const color=mode==="loading"?"":" unloading";
+                old.innerHTML='<div class="v26-batch-head'+color+'"><h2 class="font-bold text-lg">Multi-item '+mode+'</h2><p>Select products, check totals, then review and apply the entire batch.</p></div><div class="v26-batch-body"><div class="v25-toolbar" style="margin-top:0"><label class="v26-ref-label">Vehicle / reference<input id="v26Ref-'+mode+'" class="v25-input" placeholder="e.g. Vehicle WP-1234 / Delivery 05" oninput="v26Drafts[\''+mode+'\'].reference=this.value"></label><button class="v25-btn" onclick="v26AddAll(\''+mode+'\')">Add '+(mode==='loading'?'available':'loaded')+' items</button></div><div class="v26-batch-grid head"><span>Product</span><span>Quantity</span><span>'+ (mode==="loading"?"Available":"Loaded") +'</span><span>After batch</span><span></span></div><div id="v26Rows-'+mode+'"></div><button class="v25-btn mt-3" onclick="v26AddRow(\''+mode+'\')">+ Add product</button><div id="v26BatchError-'+mode+'" class="v26-error" role="status"></div><div id="v26Summary-'+mode+'" class="v26-summary"></div><div class="v26-batch-actions"><button class="v25-btn" onclick="v26Clear(\''+mode+'\')">Clear draft</button><button id="v26Print-'+mode+'" class="v25-btn" onclick="v26Print(\''+mode+'\',false)">Print draft sheet</button><button class="v25-btn" id="v26Receipt-'+mode+'" onclick="v26Print(\''+mode+'\',true)">Print last receipt</button><button class="v25-btn v25-primary" id="v26Apply-'+mode+'" onclick="v26Review(\''+mode+'\')">Review & apply batch</button></div><span id="v26ModeNote-'+mode+'" class="v26-batch-note"></span></div>';
+                view.prepend(old);v26ClearDraft(mode,true);
+            }
+        }
+        function v26NiceMax(max){
+            if(max<=4)return 4;
+            const raw=max/4,mag=10**Math.floor(Math.log10(raw)),unit=[1,2,2.5,5,10].find(x=>x*mag>=raw)||10;
+            return unit*mag*4;
+        }
+        v25Charts=function(){
+            if(!v25Ready||!V("v26Pie"))return;
+            const all=inventory.slice().sort((a,b)=>(a25(b)+n25(b.loadedOut))-(a25(a)+n25(a.loadedOut)));
+            const items=V("v26ChartLimit").value==="all"?all:all.slice(0,12);
+            const width=Math.max(560,items.length*49+56),height=260,left=49,right=56,top=15,bottom=52,pw=width-left-right,ph=height-top-bottom;
+            const max=v26NiceMax(Math.max(1,...items.flatMap(i=>[a25(i),Math.max(0,n25(i.loadedOut))])));
+            const step=pw/Math.max(1,items.length),barWidth=Math.min(19,step*.34);
+            let svg='<svg xmlns="http://www.w3.org/2000/svg" class="v26-bar-svg" viewBox="0 0 '+width+' '+height+'" width="'+width+'" height="'+height+'" role="img" aria-label="Grouped bar chart: available and loaded stock units by product">';
+            for(let k=0;k<=4;k++){
+                const value=max*k/4,y=top+ph-ph*k/4;
+                svg+='<line x1="'+left+'" y1="'+y+'" x2="'+(width-right)+'" y2="'+y+'" stroke="var(--v25-line)"/><text x="'+(left-7)+'" y="'+(y+4)+'" text-anchor="end" font-size="10" fill="var(--v25-muted)">'+h25(value.toLocaleString("en-US",{maximumFractionDigits:1}))+'</text>';
+            }
+            items.forEach((item,index)=>{
+                const x=left+step*(index+.5),a=a25(item),l=Math.max(0,n25(item.loadedOut));
+                const valueLabel=(val,xx,color,label)=>'<rect x="'+xx+'" y="'+(top+ph-val/max*ph)+'" width="'+barWidth+'" height="'+(val/max*ph)+'" rx="2" fill="'+color+'"><title>'+h25(item.name+" — "+label+": "+val)+'</title></rect>';
+                const name=String(item.name??"");const short=name.length>11?name.slice(0,10)+"…":name;
+                svg+=valueLabel(a,x-barWidth-2,"#10b981","Available")+valueLabel(l,x+2,"#6366f1","Loaded")+'<text x="'+x+'" y="'+(top+ph+15)+'" font-size="10" fill="var(--v25-fg)" transform="rotate(35 '+x+' '+(top+ph+15)+')" text-anchor="start"><title>'+h25(name)+'</title>'+h25(short)+'</text>';
+            });
+            svg+='</svg>';
+            V("v25StockChart").innerHTML=items.length?svg:'<div class="text-center v25-muted" style="padding:100px 0">No inventory loaded</div>';
+            const labels=["Normal","Low stock","Out of stock"],colors=["#10b981","#f59e0b","#f43f5e"],counts=labels.map(label=>inventory.filter(i=>status25(i)===label).length),total=inventory.length;
+            let cursor=0;const stops=counts.map((n,i)=>{const start=cursor;cursor+=total?100*n/total:0;return colors[i]+" "+start+"% "+cursor+"%";});
+            V("v26Pie").style.background=total?"conic-gradient("+stops.join(",")+")":"var(--v25-line)";
+            V("v26Pie").setAttribute("aria-label",labels.map((l,i)=>l+": "+counts[i]).join(", "));
+            V("v26PieLegend").innerHTML=labels.map((l,i)=>'<div class="v26-pie-item"><span><i class="v26-dot" style="background:'+colors[i]+'"></i>'+l+'</span><strong>'+counts[i]+' · '+(total?Math.round(100*counts[i]/total):0)+'%</strong></div>').join("");
+            V("v26PieTotal").textContent=total+" product"+(total===1?"":"s")+" in inventory";
+        };
+        function v26Plan(mode){
+            const d=v26Drafts[mode],totals=new Map(),errors=[];
+            d.rows.forEach((r,index)=>{
+                if(String(r.qty??"").trim()==="")return;
+                const item=v26Lookup(mode,r.key),q=Number(r.qty);
+                if(!item){errors.push("Row "+(index+1)+": select an existing product.");return;}
+                if(!Number.isSafeInteger(q)||q<=0){errors.push("Row "+(index+1)+": enter a positive whole quantity.");return;}
+                totals.set(r.key,(totals.get(r.key)||0)+q);
+            });
+            const plan=[];
+            for(const [key,qty] of totals){
+                const item=v26Lookup(mode,key),loaded=Number(item.loadedOut),stock=Number(item.stockIn),limit=v26Limit(mode,item);
+                if(!Number.isFinite(loaded)||loaded<0||!Number.isFinite(stock)||stock<0){errors.push(item.name+": invalid stock data; batch blocked.");continue;}
+                if(!Number.isSafeInteger(qty)||qty>limit)errors.push(item.name+": total requested "+qty+", but only "+limit+" units available.");
+                plan.push({key,name:item.name,qty,before:limit,after:limit-qty,loadedBefore:loaded,loadedAfter:loaded+(mode==="loading"?qty:-qty),availableBefore:a25(item),availableAfter:Math.max(0,stock-(loaded+(mode==="loading"?qty:-qty)))});
+            }
+            if(!plan.length&&!errors.length)errors.push("Select products and enter quantities to continue.");
+            return {plan,errors,total:plan.reduce((s,r)=>s+r.qty,0),valid:plan.length>0&&!errors.length};
+        }
+        function v26RenderRows(mode){
+            const box=V("v26Rows-"+mode),d=v26Drafts[mode];
+            box.replaceChildren();
+            d.rows.forEach((r,index)=>{
+                const el=document.createElement("div");el.className="v26-line v26-batch-grid";el.dataset.index=index;
+                const sel=document.createElement("select");sel.className="v25-input v26-product";sel.setAttribute("aria-label","Product row "+(index+1));sel.append(new Option("Choose product",""));
+                inventory.forEach(item=>{const option=new Option(item.name+" ("+f25(v26Limit(mode,item))+")",v26Key(item));sel.append(option);});
+                if(r.key&&!v26Lookup(mode,r.key))sel.append(new Option("Removed product — choose again",r.key));
+                sel.value=r.key;sel.onchange=()=>{r.key=sel.value;v26Update(mode);};
+                const qtyWrap=document.createElement("div");qtyWrap.className="v26-qty-box";
+                const label=document.createElement("span");label.className="v26-mobilelabel";label.textContent="Quantity";
+                const q=document.createElement("input");q.className="v25-input";q.type="number";q.min="1";q.step="1";q.placeholder="Qty";q.value=r.qty;q.setAttribute("aria-label","Quantity row "+(index+1));q.oninput=()=>{r.qty=q.value;v26Update(mode);};
+                const maxButton=document.createElement("button");maxButton.type="button";maxButton.textContent="Use max";maxButton.onclick=()=>{
+                    const item=v26Lookup(mode,r.key);if(!item)return;
+                    const other=d.rows.reduce((sum,row)=>sum+(row!==r&&row.key===r.key?Math.max(0,n25(row.qty)):0),0);
+                    const max=Math.max(0,Math.floor(v26Limit(mode,item)-other));r.qty=max?String(max):"";q.value=r.qty;v26Update(mode);
+                };
+                qtyWrap.append(label,q,maxButton);
+                const before=document.createElement("div");before.className="v26-before v26-number";before.innerHTML='<span class="v26-mobilelabel">'+(mode==="loading"?"Available":"Loaded")+'</span><span data-v26-before>—</span>';
+                const after=document.createElement("div");after.className="v26-after v26-number";after.innerHTML='<span class="v26-mobilelabel">After batch</span><span data-v26-after>—</span>';
+                const remove=document.createElement("button");remove.className="v25-btn v26-remove";remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Remove product row "+(index+1));remove.onclick=()=>{d.rows.splice(index,1);if(!d.rows.length)d.rows=[v26NewRow()];v26RenderRows(mode);};
+                el.append(sel,qtyWrap,before,after,remove);box.append(el);
+            });
+            v26Update(mode);
+        }
+        function v26Update(mode){
+            const d=v26Drafts[mode],result=v26Plan(mode),map=new Map(result.plan.map(p=>[p.key,p]));
+            [...V("v26Rows-"+mode).children].forEach((el,i)=>{
+                const r=d.rows[i],item=v26Lookup(mode,r.key),p=map.get(r.key),limit=item?v26Limit(mode,item):0;
+                el.querySelector("[data-v26-before]").textContent=item?f25(limit):"—";
+                el.querySelector("[data-v26-after]").textContent=p?f25(p.after):item?f25(limit):"—";
+                el.classList.toggle("invalid",Boolean(String(r.qty??"").trim()!==""&&(!item||!Number.isSafeInteger(Number(r.qty))||Number(r.qty)<=0||p?.after<0)));
+            });
+            const meaningful=d.rows.some(r=>r.key||r.qty);
+            V("v26BatchError-"+mode).textContent=meaningful?result.errors.join(" • "):"";
+            V("v26Summary-"+mode).innerHTML=[["Products",result.plan.length],["Total units",f25(result.total)],["Batch status",result.valid?"Ready":meaningful?"Check quantities":"Draft"]].map(([k,v])=>stat25(k,v)).join("");
+            V("v26Apply-"+mode).disabled=!canLiveEdit()||v26Busy;
+            V("v26Print-"+mode).disabled=!result.valid;
+            V("v26Receipt-"+mode).disabled=!d.receipt;
+            V("v26ModeNote-"+mode).textContent=canLiveEdit()?"Live mode — review and confirm to save to the cloud. Blank quantities are skipped.":savingData?"Saving to cloud — please wait.":"Cloud not connected or save not verified. Refresh to continue.";
+        }
+        function v26AddRow(mode){v26Drafts[mode].rows.push(v26NewRow());v26RenderRows(mode);}
+        function v26AddAll(mode){
+            const d=v26Drafts[mode],existing=new Set(d.rows.map(r=>r.key).filter(Boolean));
+            d.rows=d.rows.filter(r=>r.key||r.qty);
+            inventory.forEach(i=>{const key=v26Key(i);if(v26Limit(mode,i)>0&&!existing.has(key))d.rows.push({key,qty:""});});
+            if(!d.rows.length)d.rows=[v26NewRow()];v26RenderRows(mode);
+        }
+        function v26Clear(mode){if(v26Drafts[mode].rows.some(r=>r.key||r.qty)&&!confirm("Clear this unsubmitted batch draft?"))return;v26ClearDraft(mode);V("v26Ref-"+mode).value="";v26RenderRows(mode);}
+        v25ResetBatches=function(){
+            if(!v25Ready||!V("v26Rows-loading"))return;
+            if(v26Array!==inventory){v26Array=inventory;for(const mode of v26Modes)v26ClearDraft(mode,true);}
+            for(const mode of v26Modes){
+                const d=v26Drafts[mode];if(!d.rows.length)d.rows=[v26NewRow()];
+                V("v26Ref-"+mode).value=d.reference;v26RenderRows(mode);
+            }
+        };
+        function v26Review(mode){
+            if(!canEdit()||v26Busy)return;
+            const r=v26Plan(mode);if(!r.valid){v26Update(mode);showToast(r.errors.join(" • "),"error");return;}
+            const ref=v26Drafts[mode].reference.trim()||"Auto-generated batch reference";
+            v25OpenModal("Review "+mode+" batch",'<p class="v25-muted">Reference: '+h25(ref)+' · '+r.plan.length+' products · '+f25(r.total)+' units</p>'+table25(["Product","Qty","Available before","Available after","Loaded before","Loaded after"],r.plan.map(p=>[p.name,p.qty,p.availableBefore,p.availableAfter,p.loadedBefore,p.loadedAfter]))+'<p class="v25-muted mt-3">Confirming will save these changes to the LIVE cloud database.</p><div class="v25-toolbar justify-end"><button class="v25-btn" onclick="v25CloseModal()">Back to edit</button><button id="v27Confirm" class="v25-btn v25-primary" onclick="v26Commit(\''+mode+'\')">Confirm &amp; save batch</button></div>');
+        }
+        async function v26Commit(mode){
+            if(v26Busy||!canEdit())return;
+            const result=v26Plan(mode);if(!result.valid){v25CloseModal();v26Update(mode);showToast(result.errors.join(" • "),"error");return;}
+            v26Busy=true;
+            const d=v26Drafts[mode],now=new Date(),id="B-"+now.toISOString().replace(/[^0-9]/g,"")+"-"+Math.random().toString(36).slice(2,6).toUpperCase(),ref=d.reference.trim()||id;
+            const receipt={mode,id,ref,date:now.toLocaleString(),plan:deepCopy(result.plan),total:result.total};
+            try{
+                for(const p of result.plan){
+                    const item=v26Lookup(mode,p.key);item.loadedOut=p.loadedAfter;
+                    // Keep the backend's existing history fields; put the batch ID in the existing details field.
+                    historyLogs.unshift({date:now.toLocaleString(),type:mode==="loading"?"Loading Out":"Unloaded Return",item:item.name,qty:(mode==="loading"?"-":"+")+p.qty,details:ref+" | "+id});
+                }
+                v25CloseModal();
+                const saved=await saveState();
+                if(saved){d.receipt=receipt;v26ClearDraft(mode);renderAllViews();}
+            }finally{v26Busy=false;v26Update(mode);}
+        }
+
+
+        function v26Print(mode,last){
+            const d=v26Drafts[mode];let b;
+            if(last){b=d.receipt;if(!b){showToast("No completed batch for this action.","info");return;}}
+            else{const r=v26Plan(mode);if(!r.valid){showToast(r.errors.join(" • "),"error");return;}b={ref:d.reference.trim()||"Draft",id:"Not yet applied",date:new Date().toLocaleString(),plan:r.plan,total:r.total};}
+            v25Print((mode==="loading"?"Loading":"Unloading")+" sheet — "+(last?"CLOUD RECEIPT":"DRAFT / NOT POSTED"),"Reference: "+b.ref+" | Batch: "+b.id+" | "+b.date+" | "+b.total+" units",table25(["Product","Qty","Available before","Available after","Loaded before","Loaded after"],b.plan.map(p=>[p.name,p.qty,p.availableBefore,p.availableAfter,p.loadedBefore,p.loadedAfter]))+'<p style="margin-top:28px">Prepared by: __________________ &nbsp; Checked by: __________________</p>');
+        }
+        const v26OriginalInit=v25Init;
+        v25Init=function(){v26OriginalInit();v26Init();};
+
+        const v27Toast=showToast;
+        showToast=function(message,type){
+            if(savingData&&type==="success"&&!String(message).startsWith("Changes saved and verified"))return;
+            v27Toast(message,type);
+        };
+        const v27Render=renderAllViews;
+        renderAllViews=function(){v27Render();if(v25Ready)liveControls();};
+        window.addEventListener("beforeunload",event=>{if(savingData||unverifiedSave){event.preventDefault();event.returnValue="";}});
+        document.addEventListener('DOMContentLoaded',()=>{v25Init();renderAllViews();});
+
+
     </script>
 </body>
 </html>
